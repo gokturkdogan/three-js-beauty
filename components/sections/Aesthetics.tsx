@@ -110,22 +110,7 @@ export default function Aesthetics() {
         },
       });
 
-      const spinTrigger = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          heroState.aestheticsSpin = self.progress;
-        },
-        onRefresh: (self) => {
-          heroState.aestheticsSpin = self.progress;
-        },
-      });
-
       applyProgress(sectionTrigger.progress);
-      heroState.aestheticsSpin = spinTrigger.progress;
     }, sectionRef);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -137,7 +122,6 @@ export default function Aesthetics() {
       window.clearTimeout(settle);
       ctx.revert();
       heroState.aesthetics = 0;
-      heroState.aestheticsSpin = 0;
     };
   }, []);
 

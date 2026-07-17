@@ -1,6 +1,7 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
+import SceneCanvas from "@/components/three/SceneCanvas";
 import {
   Environment,
   Lightformer,
@@ -169,7 +170,7 @@ function StudioEnvironment() {
 
 export default function EyelashScene() {
   return (
-    <Canvas
+    <SceneCanvas
       shadows
       dpr={[1, 1.8]}
       gl={{
@@ -192,6 +193,6 @@ export default function EyelashScene() {
       <AdaptiveDpr pixelated={false} />
       <AdaptiveEvents />
       <Preload all />
-    </Canvas>
+    </SceneCanvas>
   );
 }

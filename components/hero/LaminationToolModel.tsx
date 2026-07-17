@@ -150,7 +150,7 @@ export default function LaminationToolModel() {
     const fitScale = (state.viewport.height * marginFactor) / TOOL_HEIGHT;
     const targetScale = Math.min(isMobile ? 0.62 : 0.9, fitScale);
 
-    const targetRotY = heroState.laminationSpin * Math.PI * 2.8 + px * 0.08;
+    const targetRotY = s * Math.PI * 2.8 + px * 0.08;
     const restPosY = isMobile ? -0.28 : -0.18;
     const targetPosY = restPosY + floatY;
     const targetPosX = px * 0.05;

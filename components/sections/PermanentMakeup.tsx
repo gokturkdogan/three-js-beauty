@@ -108,22 +108,7 @@ export default function PermanentMakeup() {
         },
       });
 
-      const spinTrigger = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          heroState.permanentMakeupSpin = self.progress;
-        },
-        onRefresh: (self) => {
-          heroState.permanentMakeupSpin = self.progress;
-        },
-      });
-
       applyProgress(sectionTrigger.progress);
-      heroState.permanentMakeupSpin = spinTrigger.progress;
     }, sectionRef);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -135,7 +120,6 @@ export default function PermanentMakeup() {
       window.clearTimeout(settle);
       ctx.revert();
       heroState.permanentMakeup = 0;
-      heroState.permanentMakeupSpin = 0;
     };
   }, []);
 

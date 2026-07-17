@@ -213,9 +213,9 @@ export default function EyelashModel() {
     const fitScale = (state.viewport.width * marginFactor) / LASH_WORLD_WIDTH;
     const targetScale = Math.min(isMobile ? 0.58 : 0.88, fitScale);
 
-    // Rotation is bound to a scroll progress that spans the full entry→exit
-    // pass, so the lash keeps turning with the scroll as it drifts away.
-    const targetRotY = heroState.showcaseSpin * Math.PI * 2.6 + px * 0.06;
+    // Rotation is tied to the section's own pinned scroll — it stops turning
+    // once the section scroll is finished.
+    const targetRotY = s * Math.PI * 2.6 + px * 0.06;
     const targetRotZ = Math.sin(t * 0.4) * 0.03 * (1 - s) + py * 0.04 * (1 - s);
     const targetRotX = -py * 0.08 * (1 - s) + Math.sin(t * 0.5) * 0.012 * (1 - s);
     const restPosY = isMobile ? -0.28 : -0.18;

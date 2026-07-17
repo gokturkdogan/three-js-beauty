@@ -110,22 +110,7 @@ export default function Lamination() {
         },
       });
 
-      const spinTrigger = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          heroState.laminationSpin = self.progress;
-        },
-        onRefresh: (self) => {
-          heroState.laminationSpin = self.progress;
-        },
-      });
-
       applyProgress(sectionTrigger.progress);
-      heroState.laminationSpin = spinTrigger.progress;
     }, sectionRef);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -137,7 +122,6 @@ export default function Lamination() {
       window.clearTimeout(settle);
       ctx.revert();
       heroState.lamination = 0;
-      heroState.laminationSpin = 0;
     };
   }, []);
 

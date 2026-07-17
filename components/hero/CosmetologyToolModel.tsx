@@ -122,7 +122,8 @@ export default function CosmetologyToolModel() {
     const fitScale = (state.viewport.height * marginFactor) / TOOL_HEIGHT;
     const targetScale = Math.min(isMobile ? 0.66 : 0.94, fitScale);
 
-    const targetRotY = heroState.aestheticsSpin * Math.PI * 2.8 + px * 0.08;
+    // Spin only while this section's pinned scroll is active — stops at end.
+    const targetRotY = s * Math.PI * 2.8 + px * 0.08;
     const restPosY = isMobile ? -0.18 : -0.1;
     const targetPosY = restPosY + floatY;
     const targetPosX = px * 0.05;

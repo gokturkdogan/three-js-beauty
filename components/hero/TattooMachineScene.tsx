@@ -1,6 +1,7 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
+import SceneCanvas from "@/components/three/SceneCanvas";
 import {
   Environment,
   Lightformer,
@@ -105,7 +106,7 @@ function StudioEnvironment() {
 
 export default function TattooMachineScene() {
   return (
-    <Canvas
+    <SceneCanvas
       dpr={[1, 1.8]}
       gl={{
         antialias: true,
@@ -124,6 +125,6 @@ export default function TattooMachineScene() {
       <AdaptiveDpr pixelated={false} />
       <AdaptiveEvents />
       <Preload all />
-    </Canvas>
+    </SceneCanvas>
   );
 }

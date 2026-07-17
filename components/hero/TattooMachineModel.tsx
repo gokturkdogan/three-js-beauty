@@ -120,7 +120,7 @@ export default function TattooMachineModel() {
     const fitScale = (state.viewport.width * marginFactor) / MACHINE_WORLD;
     const targetScale = Math.min(isMobile ? 0.58 : 0.88, fitScale);
 
-    const targetRotY = heroState.permanentMakeupSpin * Math.PI * 2.8 + px * 0.08;
+    const targetRotY = s * Math.PI * 2.8 + px * 0.08;
     const restPosY = isMobile ? -0.28 : -0.18;
     const targetPosY = restPosY + floatY;
     const targetPosX = px * 0.05;

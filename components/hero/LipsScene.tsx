@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import {
   Environment,
   Lightformer,
@@ -9,6 +9,7 @@ import {
   AdaptiveDpr,
   AdaptiveEvents,
 } from "@react-three/drei";
+import SceneCanvas from "@/components/three/SceneCanvas";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import * as THREE from "three";
@@ -127,7 +128,7 @@ function StudioEnvironment() {
 
 export default function LipsScene() {
   return (
-    <Canvas
+    <SceneCanvas
       shadows
       dpr={[1, 1.8]}
       gl={{
@@ -150,6 +151,6 @@ export default function LipsScene() {
       <AdaptiveDpr pixelated={false} />
       <AdaptiveEvents />
       <Preload all />
-    </Canvas>
+    </SceneCanvas>
   );
 }

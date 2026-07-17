@@ -108,24 +108,7 @@ export default function Showcase() {
         },
       });
 
-      // Spin spans the whole entry→exit pass so the lash keeps rotating with
-      // the scroll even as the section drifts up out of view.
-      const spinTrigger = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          heroState.showcaseSpin = self.progress;
-        },
-        onRefresh: (self) => {
-          heroState.showcaseSpin = self.progress;
-        },
-      });
-
       applyProgress(showcaseTrigger.progress);
-      heroState.showcaseSpin = spinTrigger.progress;
     }, sectionRef);
 
     const refresh = () => ScrollTrigger.refresh();
@@ -137,7 +120,6 @@ export default function Showcase() {
       window.clearTimeout(settle);
       ctx.revert();
       heroState.showcase = 0;
-      heroState.showcaseSpin = 0;
     };
   }, []);
 

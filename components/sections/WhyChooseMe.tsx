@@ -137,10 +137,10 @@ export default function WhyChooseMe() {
     <section
       ref={sectionRef}
       id="why"
-      className="relative h-[200vh] w-full"
+      className="relative h-[200vh] w-full bg-ink"
       aria-label="Почему стоит выбрать меня"
     >
-      <div className="sticky top-0 flex h-[100svh] w-full flex-col overflow-x-clip bg-ink text-warm-white">
+      <div className="sticky top-0 flex h-[100dvh] min-h-[100svh] w-full flex-col overflow-hidden bg-ink text-warm-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-80"
@@ -204,12 +204,12 @@ export default function WhyChooseMe() {
           </div>
         </div>
 
-        <div className="relative z-[1] min-h-0 flex-1 overflow-visible">
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[18%]">
+        <div className="relative z-[1] min-h-0 w-full flex-1">
+          <div className="pointer-events-none absolute inset-0">
             <ScissorsScene />
           </div>
 
-          <div className="relative z-10 flex h-full items-center justify-center px-6 pb-[clamp(1.5rem,5vh,3rem)]">
+          <div className="relative z-10 flex h-full items-center justify-center px-6">
             <div
               ref={videoWrapRef}
               className="relative aspect-[9/16] h-[min(54svh,24rem)] overflow-hidden rounded-[1.75rem] border border-warm-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/5"

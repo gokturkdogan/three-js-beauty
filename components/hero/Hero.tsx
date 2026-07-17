@@ -159,10 +159,10 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[200vh] w-full"
+      className="relative h-[200vh] w-full bg-bg"
       aria-label="Главный экран"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] min-h-[100svh] w-full overflow-hidden">
       {/* Flat on mobile — avoids a banded “ground” look; gradient on larger screens */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-bg md:hidden" />
       <div

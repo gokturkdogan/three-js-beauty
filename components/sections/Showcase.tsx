@@ -126,10 +126,10 @@ export default function Showcase() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[200vh] w-full"
+      className="relative h-[200vh] w-full bg-ink"
       aria-label="Мастерство"
     >
-      <div className="sticky top-0 flex h-[100svh] w-full flex-col overflow-x-clip bg-ink text-warm-white">
+      <div className="sticky top-0 flex h-[100dvh] min-h-[100svh] w-full flex-col overflow-hidden bg-ink text-warm-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-70"
@@ -185,9 +185,11 @@ export default function Showcase() {
           </div>
         </div>
 
-        <div className="relative z-[1] mt-auto w-full shrink-0 overflow-visible px-2 pb-[clamp(1.5rem,5vh,2.5rem)] pt-[clamp(1.5rem,5vh,2.5rem)]">
-          <div className="relative mx-auto h-[clamp(15rem,42vh,24rem)] w-full max-w-4xl overflow-visible sm:h-[clamp(17rem,44vh,26rem)]">
-            <EyelashScene />
+        <div className="relative z-[1] min-h-0 w-full flex-1">
+          <div className="absolute inset-0 px-2">
+            <div className="relative mx-auto h-full w-full max-w-4xl">
+              <EyelashScene />
+            </div>
           </div>
         </div>
       </div>
